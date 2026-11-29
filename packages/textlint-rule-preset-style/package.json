@@ -10,7 +10,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "kuromojin": "3.0.1"
+    "kuromojin": "3.1.0"
   },
   "devDependencies": {
     "@textlint/ast-node-types": "15.8.0",
