@@ -9,28 +9,28 @@
   "devDependencies": {
     "@blog/textlint-rule-preset-style": "workspace:*",
     "@textlint-ja/textlint-rule-no-synonyms": "1.3.0",
-    "@textlint-ja/textlint-rule-preset-ai-writing": "1.7.0",
-    "@types/node": "26.6.4",
-    "eslint-plugin-baseline-js": "0.7.3",
-    "sudachi-synonyms-dictionary": "19.0.0",
-    "textlint": "15.8.0",
+    "@textlint-ja/textlint-rule-preset-ai-writing": "1.7.2",
+    "@types/node": "26.6.11",
+    "eslint-plugin-baseline-js": "0.7.7",
+    "sudachi-synonyms-dictionary": "20.0.1",
+    "textlint": "16.1.3",
     "textlint-filter-rule-allowlist": "4.0.0",
     "textlint-filter-rule-comments": "1.3.0",
     "textlint-rule-preset-ai-words-ja": "1.2.1",
-    "textlint-rule-preset-ja-spacing": "3.0.3",
-    "textlint-rule-preset-ja-technical-writing": "12.0.2",
-    "textlint-rule-prh": "6.1.0",
+    "textlint-rule-preset-ja-spacing": "3.1.0",
+    "textlint-rule-preset-ja-technical-writing": "12.1.0",
+    "textlint-rule-prh": "6.1.1",
     "typescript": "7.0.2",
-    "vite-plus": "1.0.0"
+    "vite-plus": "1.5.1"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.3.4"
+      "version": "12.24.0"
     },
     "runtime": {
       "name": "node",
-      "version": "26.8.1"
+      "version": "26.13.1"
     }
   }
 }
