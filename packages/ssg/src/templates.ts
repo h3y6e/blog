@@ -252,7 +252,7 @@ function pageFoot(site: SiteConfig, post?: Post): Raw {
 }
 
 function layout(site: SiteConfig, meta: PageMeta, body: Raw): string {
-  return html`<!DOCTYPE html>
+  return html`<!doctype html>
     <html lang="ja">
       ${head(site, meta)}
       <body>
@@ -363,11 +363,12 @@ export function typeTable(site: SiteConfig, posts: Post[]): Raw {
       <th>meaning</th>
     </tr>
     ${site.postTypes.map(
-      ({ name, description }) => html`<tr>
-        <td class="count">${posts.filter((p) => p.type === name).length}</td>
-        <td><a href="${typePath(site, name)}">${name}</a></td>
-        <td>${description}</td>
-      </tr>`,
+      ({ name, description }) =>
+        html`<tr>
+          <td class="count">${posts.filter((p) => p.type === name).length}</td>
+          <td><a href="${typePath(site, name)}">${name}</a></td>
+          <td>${description}</td>
+        </tr>`,
     )}
   </table>`;
 }
