@@ -133,11 +133,6 @@ function head(site: SiteConfig, meta: PageMeta): Raw {
     <script src="/libs/client/vt.js"></script>
     <script type="speculationrules">
       {
-        "moderate_viewport_heuristics": {
-          "distance_from_pointer_down": [-0.5, 0.2],
-          "largest_anchor_threshold": 0.1,
-          "delay": 200
-        },
         "prerender": [
           {
             "where": {

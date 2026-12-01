@@ -298,7 +298,6 @@ describe("postPage", () => {
     // Assert
     expect(page).toContain('<script type="speculationrules">');
     expect(page).toContain('"href_matches": ["/", "/posts/*", "/tags/*", "/types/*"]');
-    expect(page).toContain('"moderate_viewport_heuristics"');
     expect(page).toContain('"eagerness": "moderate"');
   });
 

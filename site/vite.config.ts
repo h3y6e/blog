@@ -26,20 +26,14 @@ export default defineConfig({
         {
           feature: "WebMCP",
           token:
-            "Al8C6tCMIZKvAcPP/oqix4f5unLD9ELH4t+Cnt9AjEcz9k8bZw5FwVmMemYUggTIepT0bx8lftOFVl7aY3h3sQsAAABOeyJvcmlnaW4iOiJodHRwczovL2Jsb2cuaDN5NmUuY29tOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE3OTQ4NzM2MDB9",
-          expires: "2026-11-17",
-        },
-        {
-          feature: "SpeculationRulesModerateViewportHeuristicsControl",
-          token:
-            "AhsWPIMw9ehIglTdISfST3wZXLybgrWvF8j4Gv2R6H7tZqAA+Nguo5jZCOWZavBg30CKwNcmKLWbfs5PkQHW8AQAAAB5eyJvcmlnaW4iOiJodHRwczovL2Jsb2cuaDN5NmUuY29tOjQ0MyIsImZlYXR1cmUiOiJTcGVjdWxhdGlvblJ1bGVzTW9kZXJhdGVWaWV3cG9ydEhldXJpc3RpY3NDb250cm9sIiwiZXhwaXJ5IjoxNzk2Njg4MDAwfQ==",
-          expires: "2026-12-08",
+            "AjqkX1D16Lz/WBs2WSWOI0q78l22BW/+kyx8K/IeUdEorzWW0xK8VoYIDi3AKzMiErehqIhd7+NDbGv51WwIZgkAAABOeyJvcmlnaW4iOiJodHRwczovL2Jsb2cuaDN5NmUuY29tOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9",
+          expires: "2027-03-30",
         },
         {
           feature: "SpeculationMeasurement",
           token:
-            "AvdeqqAX5eUXiTadQBoBXWc5Bk1K9ubxyiZbIrP1cNetNBKq4DLJkuIVDXfocjD2HglTnMi9n7mNrSW+2gcEbQYAAABeeyJvcmlnaW4iOiJodHRwczovL2Jsb2cuaDN5NmUuY29tOjQ0MyIsImZlYXR1cmUiOiJTcGVjdWxhdGlvbk1lYXN1cmVtZW50IiwiZXhwaXJ5IjoxNzkzNjY0MDAwfQ==",
-          expires: "2026-11-03",
+            "At1elMZJi6cX8DMWciH6V/ujajhNC9nczZZg7tn4oiBHt8QzsibKhUqvuPJZBYRhWfLfXgn+nZETsowY0UozfgQAAABeeyJvcmlnaW4iOiJodHRwczovL2Jsb2cuaDN5NmUuY29tOjQ0MyIsImZlYXR1cmUiOiJTcGVjdWxhdGlvbk1lYXN1cmVtZW50IiwiZXhwaXJ5IjoxNzk5MTA3MjAwfQ==",
+          expires: "2027-01-05",
         },
       ],
     }),
