@@ -2,5 +2,5 @@
 _.path = ["{{config_root}}/node_modules/.bin"]
 
 [tools]
-uv = "0.13.9"
+uv = "0.13.10"
 vp = "1.5.1"
