@@ -50,7 +50,7 @@ url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513940"
 provenance = "github-attestations"
 
 [[tools.vp]]
-version = "1.5.1"
-aube = { path = ".mise/locks/vp/1.5.1", digest = "sha256:5ee305f432389fa591d68f60baa3d8f91eb3d0e7d0d3cd4519160e60d5356eda" }
+version = "1.10.0"
+aube = { path = ".mise/locks/vp/1.10.0", digest = "sha256:7e2a435e1e2307afe5c22b350b9bc8446cea82c90e95d8df124929acaf2c86ff" }
 backend = "npm:vite-plus"
-specifiers = ["1.5.1"]
+specifiers = ["1.10.0"]
