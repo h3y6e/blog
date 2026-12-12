@@ -3,4 +3,4 @@ _.path = ["{{config_root}}/node_modules/.bin"]
 
 [tools]
 uv = "0.13.9"
-vp = "1.5.1"
+vp = "1.10.0"
