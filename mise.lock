@@ -51,6 +51,6 @@ provenance = "github-attestations"
 
 [[tools.vp]]
 version = "1.5.1"
-aube = { path = ".mise/locks/vp/1.5.1", digest = "sha256:5ee305f432389fa591d68f60baa3d8f91eb3d0e7d0d3cd4519160e60d5356eda" }
+aube = { path = ".mise/locks/vp/1.5.1", digest = "sha256:f1066afa1df4a2e8243e0fcb58e1401a7bf98f0817e87a11f2a5a8debd77d17b" }
 backend = "npm:vite-plus"
 specifiers = ["1.5.1"]
