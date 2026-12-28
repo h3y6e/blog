@@ -211,7 +211,7 @@ export function ssg(options: SsgOptions): Plugin {
   return {
     name: "blog:ssg",
 
-    config: (config) => {
+    config: (config): Record<string, unknown> => {
       entries = postEntries(resolve(config.root ?? ".", options.postsDir));
       return {
         appType: "custom",
@@ -227,17 +227,17 @@ export function ssg(options: SsgOptions): Plugin {
       };
     },
 
-    configResolved(config) {
+    configResolved(config): void {
       root = config.root;
     },
 
-    resolveId: (id) => {
+    resolveId: (id): string | undefined => {
       if (id === VIRTUAL_PREFIX + "a5ebec") return resolve(root, CSS_ENTRY);
       const name = SCRIPT_NAMES.find((n) => VIRTUAL_PREFIX + n === id);
       return name && fileURLToPath(import.meta.resolve(`@blog/client/${name}.ts`));
     },
 
-    async generateBundle(_options, bundle) {
+    async generateBundle(_options, bundle): Promise<void> {
       for (const warning of checkOriginTrials(options.originTrials ?? [])) console.warn(warning);
 
       const { inlined, fonts } = harvestBundle(bundle, root, entries);
@@ -318,7 +318,10 @@ export function ssg(options: SsgOptions): Plugin {
           try {
             const url = reqPath(req.url);
             const page = url.endsWith(".md") ? (await pages()).get(url.slice(1)) : undefined;
-            if (page === undefined) return next();
+            if (page === undefined) {
+              next();
+              return;
+            }
             res.setHeader("Content-Type", CONTENT_TYPES[".md"]!);
             res.end(page);
           } catch (err) {
@@ -340,12 +343,16 @@ export function ssg(options: SsgOptions): Plugin {
               };
 
               if (url === CSS_URL) {
-                return send(inlineCss(resolve(root, CSS_ENTRY)), CONTENT_TYPES[".css"]!);
+                send(inlineCss(resolve(root, CSS_ENTRY)), CONTENT_TYPES[".css"]!);
+                return;
               }
               for (const [urlPrefix, dir] of devStaticDirs(options.postsDir)) {
                 if (url.startsWith(urlPrefix)) {
                   const path = resolve(root, dir, url.slice(urlPrefix.length));
-                  if (existsSync(path) && statSync(path).isFile()) return sendFile(res, path, 3600);
+                  if (existsSync(path) && statSync(path).isFile()) {
+                    sendFile(res, path, 3600);
+                    return;
+                  }
                 }
               }
 
@@ -355,17 +362,17 @@ export function ssg(options: SsgOptions): Plugin {
                 .find(([, page]) => page !== undefined);
               if (match) {
                 const [key, page] = match;
-                const type = contentType(key);
-                return key.endsWith(".html")
-                  ? send(
-                      await server.transformIndexHtml(url, devScriptUrls(page!, scriptList())),
-                      type,
-                    )
-                  : send(page!, type);
+                send(
+                  key.endsWith(".html")
+                    ? await server.transformIndexHtml(url, devScriptUrls(page!, scriptList()))
+                    : page!,
+                  contentType(key),
+                );
+                return;
               }
               if (extname(url) === "" || url.endsWith(".html")) {
                 const notFound = pagesMap.get("404.html")!;
-                return send(
+                send(
                   await server.transformIndexHtml(
                     "/404.html",
                     devScriptUrls(notFound, scriptList()),
@@ -373,6 +380,7 @@ export function ssg(options: SsgOptions): Plugin {
                   CONTENT_TYPES[".html"]!,
                   404,
                 );
+                return;
               }
               next();
             } catch (err) {
@@ -383,13 +391,16 @@ export function ssg(options: SsgOptions): Plugin {
       };
     },
 
-    configurePreviewServer(server) {
+    configurePreviewServer(server): void {
       const dist = resolve(server.config.root, "dist");
       server.middlewares.use((req, res, next) => {
         const url = reqPath(req.url);
         for (const key of pageKeys(url)) {
           const path = join(dist, key);
-          if (existsSync(path) && statSync(path).isFile()) return sendFile(res, path, 600);
+          if (existsSync(path) && statSync(path).isFile()) {
+            sendFile(res, path, 600);
+            return;
+          }
         }
         const notFound = join(dist, "404.html");
         if (extname(url) === "" && existsSync(notFound)) {

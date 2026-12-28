@@ -120,15 +120,15 @@ function head(site: SiteConfig, meta: PageMeta): Raw {
     )}
     <script type="application/ld+json">
       ${raw(
-        JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: site.author,
-          alternateName: ["heyhoe", "へいほぅ", "h3y6e"],
-          url: site.authorUrl,
-          sameAs: identityLinks.map((link) => link.href),
-        }),
-      )}
+      JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: site.author,
+        alternateName: ["heyhoe", "へいほぅ", "h3y6e"],
+        url: site.authorUrl,
+        sameAs: identityLinks.map((link) => link.href),
+      }),
+    )}
     </script>
     <script src="/libs/client/vt.js"></script>
     <script type="speculationrules">
